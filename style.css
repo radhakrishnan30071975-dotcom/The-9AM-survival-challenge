@@ -71,48 +71,136 @@ html, body {
 }
 
 /* ========================================================================= */
-/* FRONT PAGE — ONLY ONE LARGE CENTERED START BUTTON!                        */
+/* FRONT PAGE — FULL-SCREEN GAME COVER, TITLE, TAGLINE & START BUTTON        */
 /* ========================================================================= */
 #scene-start {
-  justify-content: center;
+  position: absolute;
+  inset: 0;
+  justify-content: space-between;
   align-items: center;
+  padding: clamp(22px, 5vh, 48px) 20px clamp(26px, 5.5vh, 52px);
+  background: url("assets/backgrounds/cover.jpg") center center / cover no-repeat;
+  z-index: 30;
+}
+
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.56) 0%,
+    rgba(15, 23, 42, 0.14) 36%,
+    rgba(15, 23, 42, 0.12) 64%,
+    rgba(15, 23, 42, 0.62) 100%
+  );
+  pointer-events: none;
+}
+
+.cover-header,
+.cover-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.cover-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.8vw, 20px);
+  flex-wrap: wrap;
+}
+
+.cover-logo {
+  width: clamp(54px, 7.2vw, 88px);
+  height: clamp(54px, 7.2vw, 88px);
+  border-radius: 50%;
+  filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.55));
+}
+
+.cover-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5.4vw, 4.1rem);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: 0.04em;
+  color: #facc15;
+  text-transform: uppercase;
+  -webkit-text-stroke: 3px #0f172a;
+  paint-order: stroke fill;
+  text-shadow:
+    0 6px 0 #7c2d12,
+    0 12px 26px rgba(15, 23, 42, 0.65);
+  max-width: 960px;
+}
+
+.cover-tagline {
+  margin-top: 10px;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.2vw, 1.48rem);
+  font-weight: 800;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.72);
+  border: 2.5px solid #facc15;
+  padding: 6px 22px;
+  border-radius: 999px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.38);
 }
 
 .btn-start-hero {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.8vw, 3.6rem);
-  font-weight: 800;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 900;
   letter-spacing: 0.08em;
   color: #ffffff;
-  padding: clamp(18px, 2.8vh, 26px) clamp(52px, 8vw, 96px);
+  padding: clamp(14px, 2.4vh, 22px) clamp(52px, 8vw, 94px);
   border-radius: 999px;
-  border: 6px solid #ffffff;
-  background: linear-gradient(180deg, #ff8a00 0%, #ef4444 100%);
+  border: 5px solid #ffffff;
+  background: linear-gradient(180deg, #ff9900 0%, #ef4444 100%);
   box-shadow:
-    0 12px 0 #991b1b,
-    0 20px 44px rgba(15, 23, 42, 0.45),
-    inset 0 4px 0 rgba(255, 255, 255, 0.42);
+    0 10px 0 #991b1b,
+    0 0 28px rgba(250, 204, 21, 0.65),
+    0 18px 36px rgba(15, 23, 42, 0.55),
+    inset 0 4px 0 rgba(255, 255, 255, 0.45);
   cursor: pointer;
-  transform: translateY(0) scale(1);
-  animation: startPulse 1.8s ease-in-out infinite;
+  animation: startPulseGlow 1.6s ease-in-out infinite;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .btn-start-hero:hover {
   transform: scale(1.06);
-  filter: brightness(1.06);
+  filter: brightness(1.08);
 }
 
 .btn-start-hero:active {
-  transform: translateY(8px) scale(0.98);
+  transform: translateY(7px) scale(0.98);
   box-shadow:
-    0 4px 0 #991b1b,
-    0 10px 24px rgba(15, 23, 42, 0.38);
+    0 3px 0 #991b1b,
+    0 10px 22px rgba(15, 23, 42, 0.45);
 }
 
-@keyframes startPulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.045); }
+@keyframes startPulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      0 10px 0 #991b1b,
+      0 0 24px rgba(250, 204, 21, 0.55),
+      0 18px 36px rgba(15, 23, 42, 0.55),
+      inset 0 4px 0 rgba(255, 255, 255, 0.45);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow:
+      0 10px 0 #991b1b,
+      0 0 44px rgba(250, 204, 21, 0.92),
+      0 22px 44px rgba(15, 23, 42, 0.6),
+      inset 0 4px 0 rgba(255, 255, 255, 0.55);
+  }
 }
 
 /* ========================================================================= */

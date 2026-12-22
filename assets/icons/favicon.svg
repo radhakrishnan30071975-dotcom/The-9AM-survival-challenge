@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="The 9 AM Survival Challenge">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#7DD3FC"/>
+    </linearGradient>
+    <linearGradient id="bell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#EAB308"/>
+    </linearGradient>
+  </defs>
+  <!-- Twin alarm bells -->
+  <circle cx="30" cy="24" r="15" fill="url(#bell)" stroke="#1E293B" stroke-width="6"/>
+  <circle cx="98" cy="24" r="15" fill="url(#bell)" stroke="#1E293B" stroke-width="6"/>
+  <!-- Top handle -->
+  <path d="M50 18 Q64 4 78 18" fill="none" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+  <!-- Red twin-bell clock outer body -->
+  <circle cx="64" cy="68" r="50" fill="#EF4444" stroke="#1E293B" stroke-width="7"/>
+  <!-- Crisp inner face (sky gradient hint) -->
+  <circle cx="64" cy="68" r="39" fill="#FFFBEB" stroke="#1E293B" stroke-width="4"/>
+  <!-- Subtle sky crescent inside top half -->
+  <path d="M27 68 A37 37 0 0 1 101 68 Z" fill="url(#sky)" opacity="0.26"/>
+  <!-- Clock tick marks (12, 3, 6, 9) -->
+  <rect x="61" y="33" width="6" height="9" rx="2" fill="#1E293B"/>
+  <rect x="92" y="65" width="9" height="6" rx="2" fill="#1E293B"/>
+  <rect x="61" y="94" width="6" height="9" rx="2" fill="#1E293B"/>
+  <rect x="27" y="65" width="9" height="6" rx="2" fill="#1E293B"/>
+  <!-- Clock hands near 9:00 AM (8:55) -->
+  <line x1="64" y1="68" x2="40" y2="63" stroke="#1E293B" stroke-width="6.5" stroke-linecap="round"/>
+  <line x1="64" y1="68" x2="54" y2="41" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/>
+  <!-- Center running student badge (blue polo + yellow stripe + red backpack!) -->
+  <g transform="translate(64,72)">
+    <!-- Red backpack -->
+    <rect x="-24" y="-8" width="16" height="22" rx="5" fill="#EF4444" stroke="#7F1D1D" stroke-width="3"/>
+    <rect x="-26" y="3" width="9" height="9" rx="2" fill="#FACC15"/>
+    <!-- Body (blue uniform + yellow stripe) -->
+    <rect x="-11" y="-10" width="22" height="26" rx="6" fill="#2563EB" stroke="#1E293B" stroke-width="3"/>
+    <rect x="-10" y="3" width="20" height="4.5" fill="#FACC15"/>
+    <!-- Running leg hints -->
+    <path d="M-4 14 L-15 26" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+    <path d="M6 14 L17 22" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+    <!-- Red sneakers -->
+    <circle cx="-16" cy="27" r="4" fill="#DC2626"/>
+    <circle cx="18" cy="23" r="4" fill="#DC2626"/>
+    <!-- Head & messy hair -->
+    <circle cx="1" cy="-21" r="10.5" fill="#E0A376" stroke="#1E293B" stroke-width="3"/>
+    <path d="M-10 -22 A11 11 0 0 1 11 -22 Q3 -28 -10 -22 Z" fill="#1E1B18"/>
+  </g>
+</svg>

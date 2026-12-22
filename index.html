@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>The 9 AM Survival Challenge</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0ea5e9" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,10 +20,17 @@
     <canvas id="gameCanvas" aria-label="The 9 AM Survival Challenge"></canvas>
 
     <!-- ================================================================== -->
-    <!-- FRONT PAGE: STRICTLY ONLY ANIMATED BACKGROUND + ONE START BUTTON! -->
+    <!-- FRONT PAGE: FULL-SCREEN COVER IMAGE, TITLE, TAGLINE & START BUTTON -->
     <!-- ================================================================== -->
-    <div id="scene-start" class="scene-layer active">
-      <button id="btn-start" class="btn-start-hero" type="button">START</button>
+    <div id="scene-start" class="scene-layer active cover-screen">
+      <div class="cover-overlay"></div>
+      <div class="cover-header">
+        <h1 class="cover-title">THE 9 AM SURVIVAL CHALLENGE</h1>
+        <p class="cover-tagline">Can You Reach School Before 9?</p>
+      </div>
+      <div class="cover-bottom">
+        <button id="btn-start" class="btn-start-hero" type="button">START</button>
+      </div>
     </div>
 
     <!-- ================================================================== -->
