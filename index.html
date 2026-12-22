@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 9 AM Survival Challenge</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e3a8a'/%3E%3Ccircle cx='32' cy='34' r='20' fill='%23ef4444'/%3E%3Ccircle cx='32' cy='34' r='15' fill='%230f172a'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='bold' fill='%23fde047'%3E9AM%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="viewport">
+    <canvas id="game-canvas" aria-label="The 9 AM Survival Challenge 3D game world"></canvas>
+
+    <!-- Top Live Resource HUD (visible during gameplay stages) -->
+    <header id="hud" class="hud" hidden>
+      <div class="hud-left">
+        <div id="hud-clock-card" class="hud-chip clock-chip" aria-live="polite">
+          <span class="chip-label">CLOCK</span>
+          <strong id="hud-clock">08:00 AM</strong>
+        </div>
+
+        <div class="hud-chip meter-chip">
+          <div class="meter-row">
+            <span class="chip-label">ENERGY</span>
+            <strong id="hud-energy-val">78%</strong>
+          </div>
+          <div class="bar-track" aria-hidden="true">
+            <div id="hud-energy-bar" class="bar-fill energy-fill" style="width: 78%"></div>
+          </div>
+        </div>
+
+        <div class="hud-chip money-chip">
+          <span class="chip-label">BUDGET</span>
+          <strong id="hud-money-val">₹150</strong>
+        </div>
+
+        <div class="hud-chip meter-chip">
+          <div class="meter-row">
+            <span class="chip-label">STRESS</span>
+            <strong id="hud-stress-val">22%</strong>
+          </div>
+          <div class="bar-track" aria-hidden="true">
+            <div id="hud-stress-bar" class="bar-fill stress-fill" style="width: 22%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div id="hud-speed-pill" class="hud-chip mini-chip" hidden>
+          <span id="hud-transport-badge">🚲 Bicycle</span>
+          <strong id="hud-speed-val">0 km/h</strong>
+        </div>
+        <button id="btn-pause" type="button" class="icon-btn" aria-label="Pause game" hidden>⏸</button>
+        <button id="btn-help-hud" type="button" class="icon-btn" aria-label="Controls and help">?</button>
+        <button id="btn-mute" type="button" class="icon-btn" aria-label="Mute audio">🔊</button>
+      </div>
+
+      <div id="hud-progress-wrap" class="hud-progress-wrap" hidden>
+        <span class="progress-tag">HOME</span>
+        <div class="progress-track">
+          <div id="hud-progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <span class="progress-tag">CAMPUS <strong id="hud-progress-pct">0%</strong></span>
+      </div>
+    </header>
+
+    <!-- Toast Notifications -->
+    <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+    <!-- Stage 1: Title Screen -->
+    <section id="panel-title" class="overlay-stage title-stage">
+      <div class="title-card">
+        <span class="eyebrow">3D BROWSER SURVIVAL GAME</span>
+        <h1>The 9 AM<br /><span class="accent-grad">Survival Challenge</span></h1>
+        <p class="subtitle">
+          Wake up at 8:00 AM, pick your prep, ride, and route, dodge rush-hour chaos, and reach Room 204 before attendance closes at 9:00 AM!
+        </p>
+        <div class="title-actions">
+          <button id="btn-start" type="button" class="btn btn-primary btn-lg">Start Challenge →</button>
+          <button id="btn-help" type="button" class="btn btn-secondary">How to Play</button>
+          <button id="btn-mute-title" type="button" class="btn btn-ghost">🔊 Sound On</button>
+        </div>
+        <div class="title-pills">
+          <span>⏰ 8:00 → 9:00 AM</span>
+          <span>🚦 3 Routes &amp; 4 Rides</span>
+          <span>🎲 Rule-Based Events</span>
+          <span>🧱 Blocky 3D World</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 2: Bedroom & Alarm Clock -->
+    <section id="panel-bedroom" class="overlay-stage bottom-stage" hidden>
+      <div class="glass-card compact-card">
+        <div class="stage-kicker">⏰ 08:00 AM · BEDROOM</div>
+        <h2>Ring! Ring! You're Running Late!</h2>
+        <p>First-period attendance closes at <strong>9:00 AM sharp</strong> in Room 204. Silence the alarm and get moving!</p>
+        <div class="btn-row">
+          <button id="btn-wake" type="button" class="btn btn-primary btn-lg">Stop Alarm &amp; Get Up (Space / E)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 3: Morning Preparation -->
+    <section id="panel-prep" class="overlay-stage side-stage" hidden>
+      <div class="glass-card wide-card">
+        <div class="stage-kicker">🌅 MORNING PREPARATION</div>
+        <h2>Choose Your Quick Prep</h2>
+        <p id="prep-summary" class="muted-line">Departure Clock: 08:00 AM</p>
+        <div id="prep-grid" class="choice-grid"></div>
+        <div class="btn-row space-between">
+          <span class="hint-inline">Tip: Packing ID saves you from the campus security delay!</span>
+          <button id="btn-to-transport" type="button" class="btn btn-primary">Head Out to Transport →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 4: Transportation Selection -->
+    <section id="panel-transport" class="overlay-stage bottom-wide-stage" hidden>
+      <div class="glass-card wide-card">
+        <div class="stage-kicker">🚦 CHOOSE YOUR RIDE</div>
+        <div class="head-flex">
+          <h2>Pick Transportation</h2>
+          <span id="transport-selected-label" class="selected-pill">Selected: Campus Bicycle</span>
+        </div>
+        <div id="transport-grid" class="choice-grid four-col"></div>
+        <div class="btn-row right">
+          <button id="btn-to-route" type="button" class="btn btn-primary">Choose Your Route →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 5: Route Selection -->
+    <section id="panel-route" class="overlay-stage bottom-wide-stage" hidden>
+      <div class="glass-card wide-card">
+        <div class="stage-kicker">🗺️ ROUTE STRATEGY</div>
+        <h2>Select Your Route to Campus</h2>
+        <div id="route-grid" class="choice-grid three-col"></div>
+        <div class="btn-row space-between">
+          <span class="hint-inline">Controls: A/D or ←/→ steer · W/↑ boost · S/↓ brake · Space jump</span>
+          <button id="btn-start-commute" type="button" class="btn btn-primary btn-lg">Start Commute! →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 6: Unexpected Event Decision Overlay -->
+    <section id="panel-event" class="overlay-stage center-stage" hidden>
+      <div class="glass-card event-card">
+        <div class="stage-kicker warn">⚡ UNEXPECTED ROAD EVENT</div>
+        <div class="event-header">
+          <span id="event-icon" class="event-big-icon" aria-hidden="true">🚦</span>
+          <div>
+            <h2 id="event-title">Red Signal Ahead</h2>
+            <p id="event-desc">Make a quick call — every choice impacts time, energy, money, or stress.</p>
+          </div>
+        </div>
+        <div id="event-choices" class="event-choices"></div>
+      </div>
+    </section>
+
+    <!-- Stage 7: Campus Gate Arrival Banner -->
+    <section id="panel-gate" class="overlay-stage top-banner-stage" hidden>
+      <div class="glass-card banner-card">
+        <span class="stage-kicker">🎓 APEX ENGINEERING COLLEGE</span>
+        <h2>Gate Reached! Rushing to Room 204...</h2>
+      </div>
+    </section>
+
+    <!-- Stage 8: Victory / Defeat & Final Score Screen -->
+    <section id="panel-result" class="overlay-stage center-stage" hidden>
+      <div class="glass-card result-card">
+        <div class="result-tabs" role="tablist" aria-label="Result views">
+          <button id="tab-outcome" type="button" class="tab-btn active" role="tab">Arrival Summary</button>
+          <button id="tab-score" type="button" class="tab-btn" role="tab">Final Score Breakdown</button>
+        </div>
+
+        <div id="result-outcome-view">
+          <div id="result-badge" class="result-pill win">PRESENT ✓</div>
+          <h2 id="result-heading">Victory! You Beat the 9 AM Bell!</h2>
+          <p id="result-message" class="subtitle"></p>
+          <div class="result-stats-row">
+            <div class="stat-box">
+              <span>ARRIVAL TIME</span>
+              <strong id="result-arrival-time">08:48 AM</strong>
+            </div>
+            <div class="stat-box grade-box">
+              <span>GRADE</span>
+              <strong id="result-grade-big">A</strong>
+              <small id="result-grade-title">Top Scholar</small>
+            </div>
+            <div class="stat-box">
+              <span>TOTAL SCORE</span>
+              <strong id="result-total-preview">1,180 pts</strong>
+            </div>
+          </div>
+          <div class="btn-row center">
+            <button id="btn-view-score" type="button" class="btn btn-secondary">View Score Breakdown</button>
+            <button id="btn-play-again" type="button" class="btn btn-primary">Play Again</button>
+          </div>
+        </div>
+
+        <div id="result-score-view" hidden>
+          <div class="score-hero">
+            <div>
+              <span class="chip-label">FINAL SCORE</span>
+              <div id="score-total-num" class="score-big">1180</div>
+            </div>
+            <span id="score-grade-pill" class="badge badge-good">Grade A · Top Scholar</span>
+          </div>
+          <ul id="score-breakdown-list" class="breakdown-list"></ul>
+          <h3 class="mini-head">Road Event Log</h3>
+          <ul id="score-event-log" class="event-log-list"></ul>
+          <div class="btn-row center">
+            <button id="btn-back-title" type="button" class="btn btn-secondary">Return to Title</button>
+            <button id="btn-play-again-score" type="button" class="btn btn-primary">Play Again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Touch / On-screen controls during commute -->
+    <div id="touch-controls" class="touch-controls" hidden>
+      <div class="touch-group">
+        <button type="button" class="touch-btn" data-ctrl="left" aria-label="Move left">◀</button>
+        <button type="button" class="touch-btn" data-ctrl="right" aria-label="Move right">▶</button>
+      </div>
+      <div class="touch-group">
+        <button type="button" class="touch-btn" data-ctrl="brake" aria-label="Slow down">S↓</button>
+        <button type="button" class="touch-btn boost" data-ctrl="boost" aria-label="Boost">W↑</button>
+        <button type="button" class="touch-btn jump" data-ctrl="jump" aria-label="Jump">JUMP</button>
+      </div>
+    </div>
+
+    <!-- Native Modal Dialog: Pause -->
+    <dialog id="pause-dialog" aria-labelledby="pause-title">
+      <h1 id="pause-title">Game Paused</h1>
+      <p>Catch your breath — the 9:00 AM clock is stopped while paused.</p>
+      <div class="dialog-actions">
+        <button id="btn-resume" type="button" class="btn btn-primary" autofocus>Resume</button>
+        <button id="btn-restart-pause" type="button" class="btn btn-secondary">Restart Run</button>
+        <button id="btn-title-pause" type="button" class="btn btn-ghost">Back to Title</button>
+      </div>
+    </dialog>
+
+    <!-- Native Modal Dialog: How to Play -->
+    <dialog id="help-dialog" aria-labelledby="help-title" closedby="any">
+      <h1 id="help-title">How to Play</h1>
+      <ul class="help-list">
+        <li><strong>Goal:</strong> Arrive at <strong>Apex Engineering College (Room 204)</strong> before <strong>9:00 AM</strong> without hitting 0% Energy or 100% Stress.</li>
+        <li><strong>Morning Prep:</strong> Spend a few minutes wisely — coffee boosts energy, packing your College ID bypasses security delays, and snoozing adds time pressure!</li>
+        <li><strong>Transport &amp; Routes:</strong> Balance cost (₹), speed, energy drain, and obstacle density across 4 vehicles and 3 routes.</li>
+        <li><strong>Controls:</strong> <code>A/D</code> or <code>←/→</code> change lanes · <code>W/↑</code> boost · <code>S/↓</code> brake · <code>Space</code> jump over barricades/puddles · <code>P/Esc</code> pause.</li>
+        <li><strong>Event System:</strong> Unexpected events use a transparent <em>rule-based + weighted random scheduler</em> (no external AI models or APIs).</li>
+      </ul>
+      <form method="dialog" class="dialog-actions">
+        <button value="close" class="btn btn-primary" autofocus>Got It!</button>
+      </form>
+    </dialog>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
